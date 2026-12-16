@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getPublicReport } from '@/lib/report-store';
 
+export const instant = false;
+
 function fmtUSD(n: number): string {
   return new Intl.NumberFormat('en-US', {
     style: 'currency',
