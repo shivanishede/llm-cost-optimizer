@@ -96,7 +96,7 @@ export async function POST(req: NextRequest) {
     const timeout = setTimeout(() => controller.abort(), 8000);
 
     const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${geminiKey}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${geminiKey}`,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -112,6 +112,7 @@ export async function POST(req: NextRequest) {
     clearTimeout(timeout);
 
     if (!res.ok) {
+      console.error('Gemini API error:', res.status, await res.text());
       return NextResponse.json(
         { error: 'AI service unavailable. Please use the manual form.', fallback: true },
         { status: 502 }
